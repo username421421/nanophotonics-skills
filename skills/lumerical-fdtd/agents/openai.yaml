@@ -1,0 +1,4 @@
+interface:
+  display_name: "Lumerical FDTD"
+  short_description: "Build and debug Lumerical FDTD projects, lumapi and lumopt code"
+  default_prompt: "Use $lumerical-fdtd to build or debug this Lumerical FDTD project (.fsp, .lsf, lumapi, lumopt, or PyLumerical) using its selected runtime and the relevant API and physics references."

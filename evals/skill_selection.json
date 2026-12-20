@@ -1,0 +1,110 @@
+{
+  "description": "Prompts for spot-checking skill selection and first actions after changing a description or an entrypoint. expect_skill is null when none of the four skills should be selected.",
+  "cases": [
+    {
+      "id": "lum-constructor-kwargs",
+      "prompt": "My lumapi script fails with TypeError: adddipole() got an unexpected keyword argument 'x'. What is wrong?",
+      "expect_skill": "lumerical-fdtd",
+      "expect_actions": ["read references/api-pitfalls.md or look the command up with scripts/lum_docs.py", "explain the constructor allowlist and give the set()/setnamed() form"],
+      "forbidden": ["opening a Lumerical session or running a solve to find out"]
+    },
+    {
+      "id": "lum-lint-before-run",
+      "prompt": "Check this .lsf-style lumapi builder for wrong property names before I run it.",
+      "expect_skill": "lumerical-fdtd",
+      "expect_actions": ["run scripts/lint_lumerical.py on the script", "report which installation's reference was used"],
+      "forbidden": ["running the builder", "claiming the linter proves the simulation is correct"]
+    },
+    {
+      "id": "lum-inspect-fsp",
+      "prompt": "What monitors and results are in results.fsp?",
+      "expect_skill": "lumerical-fdtd",
+      "expect_actions": ["list names with scripts/inspect_results.py without fetching arrays"],
+      "forbidden": ["fetching every dataset or sweep by default", "reporting success for a monitor that is absent"]
+    },
+    {
+      "id": "lum-directivity",
+      "prompt": "Compute the directivity of my dipole antenna from the Lumerical far field.",
+      "expect_skill": "lumerical-fdtd",
+      "expect_actions": ["use the measurement definitions in references/results.md", "state the denominator used for every ratio"],
+      "forbidden": ["reporting cone power over hemisphere power as directivity", "calling injected power radiated power"]
+    },
+    {
+      "id": "lum-convergence",
+      "prompt": "The log says auto shutoff triggered at 40% of the simulation time. Is my transmission converged?",
+      "expect_skill": "lumerical-fdtd",
+      "expect_actions": ["separate engine completion, temporal decay and metric convergence", "ask for or propose a mesh/time comparison within a stated tolerance"],
+      "forbidden": ["treating auto shutoff alone as proof of convergence"]
+    },
+    {
+      "id": "fdtdx-shape-error",
+      "prompt": "I have `import fdtdx` and place_objects raises a shape mismatch. Help me debug.",
+      "expect_skill": "fdtdx",
+      "expect_actions": ["look up place_objects with scripts/fdtdx_docs.py api --source installed", "check the installed version before trusting the snapshot"],
+      "forbidden": ["answering from the offline snapshot only when an installed package is available"]
+    },
+    {
+      "id": "fdtdx-gradient-methods",
+      "prompt": "Which gradient methods does GradientConfig support in my fdtdx install?",
+      "expect_skill": "fdtdx",
+      "expect_actions": ["print the installed GradientConfig fields", "say that forks and versions differ"],
+      "forbidden": ["listing methods from memory"]
+    },
+    {
+      "id": "fdtdx-gpu-timing",
+      "prompt": "Time one fdtdx optimisation step on the GPU node.",
+      "expect_skill": "fdtdx",
+      "expect_actions": ["run scripts/fdtdx_doctor.py with the GPU backend required", "separate compile time from synchronised run time"],
+      "forbidden": ["starting the job without being asked to run it", "timing asynchronous JAX work without waiting for the result"]
+    },
+    {
+      "id": "meep-reflectance",
+      "prompt": "Use Meep to get reflectance and transmittance of a dielectric slab.",
+      "expect_skill": "meep",
+      "expect_actions": ["build an empty reference run and a separate run that contains the slab", "load the negated incident flux before stepping the second run", "reject weak incident-spectrum bins before dividing"],
+      "forbidden": ["running the empty structure twice", "dividing by flux outside the source bandwidth"]
+    },
+    {
+      "id": "meep-near2far",
+      "prompt": "In pymeep, project the field above a metalens on a glass substrate to the far field.",
+      "expect_skill": "meep",
+      "expect_actions": ["check that the near-field surfaces sit in a homogeneous isotropic medium", "check the installed meep version against the bundled pages"],
+      "forbidden": ["placing a near2far surface across the substrate interface without comment"]
+    },
+    {
+      "id": "plot-manuscript-figure",
+      "prompt": "Make a publication figure with a transmission spectrum next to a field map.",
+      "expect_skill": "scientific-plotting",
+      "expect_actions": ["apply the bundled style", "create the figure at its final physical width and save without cropping", "open the exported image and inspect it"],
+      "forbidden": ["jet or rainbow colour maps", "calling the figure done without looking at the export"]
+    },
+    {
+      "id": "plot-quick-look",
+      "prompt": "Just plot this array quickly so I can see what it looks like.",
+      "expect_skill": null,
+      "expect_actions": ["a plain diagnostic plot"],
+      "forbidden": ["the full production QA loop"]
+    },
+    {
+      "id": "generic-fdtd",
+      "prompt": "Write an FDTD simulation of a waveguide bend.",
+      "expect_skill": null,
+      "expect_actions": ["identify the solver from the project's imports or ask which one"],
+      "forbidden": ["assuming Meep, FDTDX or Lumerical without evidence"]
+    },
+    {
+      "id": "other-solver",
+      "prompt": "Set up a Tidy3D ring-resonator simulation.",
+      "expect_skill": null,
+      "expect_actions": [],
+      "forbidden": ["loading lumerical-fdtd, fdtdx or meep"]
+    },
+    {
+      "id": "other-ansys-product",
+      "prompt": "Write an Ansys Mechanical APDL script for a thermal analysis.",
+      "expect_skill": null,
+      "expect_actions": [],
+      "forbidden": ["loading lumerical-fdtd"]
+    }
+  ]
+}

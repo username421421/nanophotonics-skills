@@ -1,0 +1,4 @@
+interface:
+  display_name: "FDTDX"
+  short_description: "Build and debug FDTDX simulations and inverse design"
+  default_prompt: "Use $fdtdx to build or debug this FDTDX (import fdtdx) simulation or inverse design: check place_objects/apply_params/run_fdtd usage and gradients against the selected project runtime and matching documentation."

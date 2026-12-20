@@ -1,0 +1,17 @@
+{
+  "tool": "skills/meep/scripts/refresh_snapshot.py",
+  "repository": "https://github.com/NanoComp/meep.git",
+  "ref": "master",
+  "ref_is_default_branch": true,
+  "commit": "2ed080026a7a7abe96ed99b93d13e23f7e1fe874",
+  "commit_date": "2026-12-19T23:22:26-08:00",
+  "describe": "v1.36.0-25-g2ed0800",
+  "files": 144,
+  "files_by_directory": {
+    "docs": 21,
+    "docs/Python_Tutorials": 16,
+    "python": 11,
+    "python/adjoint": 10,
+    "python/examples": 85
+  }
+}

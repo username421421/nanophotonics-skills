@@ -1,0 +1,68 @@
+# Compact house style for scientific figures (Matplotlib style sheet).
+# Usage: plt.style.use('/path/to/house_style.mplstyle')
+# Same values as style_rcparams() in scripts/house_style.py.
+
+# Figure geometry
+figure.figsize: 3.4646, 2.4945
+figure.dpi: 150
+figure.constrained_layout.use: True
+
+# Export
+savefig.dpi: 600
+# Keep the exact canvas size on export. Opt in to cropping per call with
+# fig.savefig(..., bbox_inches='tight'); pad_inches below applies only then.
+savefig.bbox: standard
+savefig.pad_inches: 0.02
+savefig.transparent: False
+pdf.fonttype: 42
+ps.fonttype: 42
+svg.fonttype: none
+
+# Typography
+font.family: sans-serif
+font.sans-serif: Arial, Helvetica, DejaVu Sans
+font.size: 8
+axes.labelsize: 7
+axes.titlesize: 8
+xtick.labelsize: 7
+ytick.labelsize: 7
+legend.fontsize: 8
+mathtext.fontset: dejavusans
+mathtext.default: regular
+
+# Axes and lines
+axes.linewidth: 1.0
+axes.labelpad: 2.0
+lines.linewidth: 1.2
+lines.markersize: 3.5
+lines.markeredgewidth: 1.0
+patch.linewidth: 1.0
+xtick.major.width: 1.0
+ytick.major.width: 1.0
+xtick.minor.width: 1.0
+ytick.minor.width: 1.0
+xtick.major.size: 2.5
+ytick.major.size: 2.5
+xtick.minor.size: 1.5
+ytick.minor.size: 1.5
+xtick.direction: out
+ytick.direction: out
+xtick.top: False
+ytick.right: False
+axes.spines.top: True
+axes.spines.right: True
+axes.grid: False
+
+# Legend
+legend.frameon: False
+legend.handlelength: 1.6
+legend.handletextpad: 0.4
+legend.borderaxespad: 0.3
+legend.labelspacing: 0.25
+legend.columnspacing: 0.8
+
+# Images and colors
+image.cmap: viridis
+image.interpolation: none
+# Hex colours are written without a leading hash: in an rc file an unquoted hash starts a comment.
+axes.prop_cycle: cycler('color', ['1B3B6F', 'D55E00', '007C73', 'B2479A', 'C99A00', '4D4D4D', '56B4E9', '000000'])

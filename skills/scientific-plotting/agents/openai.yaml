@@ -1,0 +1,4 @@
+interface:
+  display_name: "Scientific Plotting"
+  short_description: "Manuscript-quality scientific figures in a compact house style"
+  default_prompt: "Use $scientific-plotting to refactor my Matplotlib figure or microscopy-panel layout into a manuscript-quality scientific figure, then render it and check the result."

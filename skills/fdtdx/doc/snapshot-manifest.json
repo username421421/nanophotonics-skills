@@ -1,0 +1,28 @@
+{
+  "tool": "skills/fdtdx/scripts/refresh_snapshot.py",
+  "refreshed_utc": "2026-12-20T14:54:31+00:00",
+  "fdtdx": {
+    "repository": "https://github.com/ymahlau/fdtdx",
+    "requested": "main",
+    "commit": "a5131a05681a82d91c5650d0852eb5a892efc9d1",
+    "commit_date": "2026-12-14T09:58:45+01:00",
+    "describe": "v0.6.3-17-ga5131a0",
+    "version": "0.6.3"
+  },
+  "notebooks": {
+    "repository": "https://github.com/ymahlau/fdtdx-notebooks",
+    "requested": "HEAD",
+    "commit": "99c6709469f487f260372faf4d3bd4f11ed72ede",
+    "commit_date": "2026-07-02T14:09:49+02:00",
+    "describe": ""
+  },
+  "api_exports": 149,
+  "files": {
+    "package-src": 112,
+    "examples": 9,
+    "tests": 194,
+    "sphinx": 8,
+    "notebooks": 9,
+    "total": 336
+  }
+}

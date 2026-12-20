@@ -1,0 +1,4 @@
+interface:
+  display_name: "Meep"
+  short_description: "Build and debug Meep/PyMeep simulations from a local snapshot"
+  default_prompt: "Use $meep to build or debug this Meep/PyMeep simulation, checking the installed Meep version and API against the bundled upstream manual and sources."
