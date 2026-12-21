@@ -1,6 +1,6 @@
 # Nanophotonics skills for coding agents
 
-Four agent skills for computational photonics and scientific figures: Ansys Lumerical FDTD, FDTDX, Meep, and a Matplotlib house style. They work with Codex, Claude Code and any other agent that loads `SKILL.md` folders.
+Four general agent skills for computational photonics and scientific figures: Ansys Lumerical FDTD, FDTDX, Meep, and a Matplotlib house style. Each one is a plain skill folder with a `SKILL.md`, so it is not tied to one agent: Claude Code, Codex and any other agent that loads skills can use it.
 
 The skills are general syntax and workflow helpers. Each one helps an agent write correct code for a tool and check it against the version you have installed. Project-specific run rules and parameters belong in the workspace that uses a skill, not here.
 
@@ -16,12 +16,12 @@ The skills are general syntax and workflow helpers. Each one helps an agent writ
 ## Install
 
 ```bash
-git clone https://github.com/username421421/nanophotonics-codex-skills.git
-cd nanophotonics-codex-skills
+git clone https://github.com/username421421/nanophotonics-skills.git
+cd nanophotonics-skills
 python install_skills.py
 ```
 
-The installer needs Python 3.9 or newer and nothing else. With no destination flag it installs into each skills home that exists: `~/.codex/skills` (or `$CODEX_HOME/skills`) and `~/.claude/skills` (or `$CLAUDE_CONFIG_DIR/skills`).
+The installer needs Python 3.9 or newer and nothing else. With no destination flag it installs into each of these skills homes that exists: `~/.codex/skills` (or `$CODEX_HOME/skills`) and `~/.claude/skills` (or `$CLAUDE_CONFIG_DIR/skills`). For any other agent, pass its skills folder with `--dest`.
 
 | Option | Effect |
 | --- | --- |
@@ -46,7 +46,7 @@ An installed skill that is a link, or that is its own git checkout, is skipped u
 
 A copy installed by hand, or from a version older than this repository's first commit, is not recognised: its changed files are reported as conflicts and its extra files as unmanaged, and both are kept. Save any local edits, delete that skill folder, and install again.
 
-To use one skill without the installer, copy its folder. Keep `SKILL.md` beside its `references/`, `scripts/`, `doc/`, `assets/` and `agents/` directories; the instructions use relative paths into them.
+To use one skill without the installer, copy its folder. Keep `SKILL.md` beside its `references/`, `scripts/`, `doc/`, `assets/` and `agents/` directories; the instructions use relative paths into them. `agents/openai.yaml` only gives the Codex app a display name and a starter prompt; other agents ignore it.
 
 ## Keep it current
 
